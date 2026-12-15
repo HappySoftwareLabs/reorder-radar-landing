@@ -1,0 +1,5 @@
+# Agent and local-only files (repo contract R5).
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
+graphify-out
