@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What a stockout really costs: profit at risk &mdash; Reorder Radar</title>
+    <meta name="description" content="A stockout costs you the margin on every sale you miss while the shelf is empty. Here is how to put a number on it, with a worked example." />
+    <link rel="canonical" href="https://radar.happy.software/guides/stockout-cost-profit-at-risk/" />
+    <meta property="og:title" content="What a stockout really costs: profit at risk" />
+    <meta property="og:description" content="A stockout costs you the margin on every sale you miss while the shelf is empty. Here is how to put a number on it, with a worked example." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://radar.happy.software/guides/stockout-cost-profit-at-risk/" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <style>
+      /* ========================================
+         RESET & BASE
+         ======================================== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg-deep: #0f172a;
+        --bg-card: rgba(30, 41, 59, 0.7);
+        --accent: #00d180;
+        --accent-hover: #00b36b;
+        --accent-glow: rgba(0, 209, 128, 0.25);
+        --text: #e2e8f0;
+        --text-muted: #94a3b8;
+        --text-heading: #f1f5f9;
+        --border-glass: rgba(255, 255, 255, 0.1);
+        --radius: 16px;
+        --radius-sm: 10px;
+        --max-w: 1100px;
+      }
+
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        background: var(--bg-deep);
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ========================================
+         BUTTONS
+         ======================================== */
+      .btn {
+        display: inline-block;
+        padding: 16px 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--bg-deep);
+        background: var(--accent);
+        border: none;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+        text-align: center;
+      }
+
+      .btn:hover {
+        background: var(--accent-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px var(--accent-glow);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      /* ========================================
+         NAV
+         ======================================== */
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        max-width: var(--max-w);
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--text-heading);
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      nav .btn {
+        font-size: 0.875rem;
+        padding: 10px 24px;
+      }
+
+      /* ========================================
+         LEGAL CONTENT
+         ======================================== */
+      .legal {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 64px 24px 96px;
+      }
+
+      .legal h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: var(--text-heading);
+        margin-bottom: 12px;
+      }
+
+      .legal .last-updated {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-bottom: 48px;
+      }
+
+      .legal h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        color: var(--text-heading);
+        margin-top: 40px;
+        margin-bottom: 12px;
+      }
+
+      .legal p {
+        font-size: 1rem;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        line-height: 1.7;
+      }
+
+      .legal ul {
+        list-style: none;
+        margin: 0 0 12px;
+        padding: 0;
+      }
+
+      .legal li {
+        position: relative;
+        padding: 4px 0 4px 24px;
+        font-size: 1rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+      }
+
+      .legal li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 14px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .legal strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .legal a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        transition: color 0.2s;
+      }
+
+      .legal a:hover {
+        color: var(--accent-hover);
+      }
+
+      /* ========================================
+         FOOTER
+         ======================================== */
+      footer {
+        border-top: 1px solid var(--border-glass);
+        padding: 48px 0;
+        text-align: center;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        margin-bottom: 16px;
+      }
+
+      .footer-links a {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        transition: color 0.2s;
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: var(--text-heading);
+      }
+
+      footer p {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      /* ========================================
+         RESPONSIVE
+         ======================================== */
+      @media (max-width: 768px) {
+        .legal h1 {
+          font-size: 2rem;
+        }
+
+        .legal h2 {
+          font-size: 1.2rem;
+        }
+
+        .legal {
+          padding: 48px 24px 64px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .legal h1 {
+          font-size: 1.75rem;
+        }
+
+        nav .btn {
+          font-size: 0.8rem;
+          padding: 8px 18px;
+        }
+      }
+
+      /* ========================================
+         NAV LINKS + CONTENT PAGES
+         ======================================== */
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .nav-link {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        transition: color 0.2s;
+      }
+      .nav-link:hover {
+        color: var(--text-heading);
+      }
+      .legal .lede {
+        font-size: 1.15rem;
+        color: var(--text);
+        margin-bottom: 32px;
+      }
+      .legal h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-heading);
+        margin-top: 28px;
+        margin-bottom: 8px;
+      }
+      .callout {
+        background: var(--bg-card);
+        border: 1px solid var(--border-glass);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin: 24px 0 32px;
+      }
+      .callout p:last-child {
+        margin-bottom: 0;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 16px 0 24px;
+        border: 1px solid var(--border-glass);
+        border-radius: var(--radius-sm);
+      }
+      .legal table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+      .legal th,
+      .legal td {
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border-glass);
+        color: var(--text-muted);
+        vertical-align: top;
+      }
+      .legal th {
+        color: var(--text-heading);
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .legal tr:last-child td {
+        border-bottom: none;
+      }
+      .legal code {
+        font-size: 0.9em;
+        background: rgba(255, 255, 255, 0.06);
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .legal .cta {
+        margin-top: 40px;
+        text-align: center;
+      }
+      .legal .cta .btn {
+        color: var(--bg-deep);
+        text-decoration: none;
+      }
+      @media (max-width: 480px) {
+        .nav-right {
+          gap: 14px;
+        }
+        .nav-link {
+          font-size: 0.85rem;
+        }
+      }
+    
+      .legal pre {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border-glass);
+        border-radius: var(--radius-sm);
+        padding: 16px 18px;
+        margin: 16px 0 24px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        font-size: 0.95rem;
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .legal pre code {
+        background: none;
+        padding: 0;
+      }
+      .legal ol {
+        margin: 0 0 12px 22px;
+        color: var(--text-muted);
+      }
+      .legal ol li {
+        padding: 4px 0;
+      }
+      .legal ol li::before {
+        display: none;
+      }
+      .guide-list a {
+        font-weight: 600;
+      }
+    </style>
+    <script
+      defer
+      src="https://stats.happy.software/script.js"
+      data-website-id="6756ac9a-0d64-4d22-a4d4-22d4b684b828"
+      data-domains="radar.happy.software"
+    ></script>
+  </head>
+  <body>
+    <nav>
+      <a href="/" class="logo">Reorder&nbsp;<span>Radar</span></a>
+      <div class="nav-right">
+        <a href="/guides/" class="nav-link">Guides</a>
+        <a href="/faq/" class="nav-link">FAQ</a>
+        <a href="https://apps.shopify.com/reorder-radar?utm_source=landing&utm_medium=web&utm_campaign=guide-stockout-cost-nav" data-umami-event="install-guide-stockout-cost-nav" class="btn">Install</a>
+      </div>
+    </nav>
+
+    <main class="legal">
+      <h1>What a stockout really costs: profit at risk</h1>
+      <p class="last-updated">Last updated: December 2026</p>
+      <p class="lede">
+        When a product runs out, the sales do not pause politely until the
+        next delivery. Some of those customers buy something else, and some
+        leave. The part you can measure directly is the margin on the sales
+        you miss while the shelf is empty.
+      </p>
+      <p>We call that number <strong>profit at risk</strong>.</p>
+
+      <h2>The formula</h2>
+      <pre><code>days short of cover = lead time + safety stock &minus; days of stock left
+                      (zero if you already have enough)
+
+profit at risk = units sold per day &times; price &times; margin &times; days short of cover</code></pre>
+      <p>
+        In words: if you ordered today, how many days would you fall short of
+        the cover you want (enough to last until the delivery lands, plus your
+        safety buffer), and what margin do those days of sales carry?
+      </p>
+      <p>
+        This is a risk score, not a forecast of lost sales. Days short of
+        cover include the safety buffer, so a product can score above zero
+        even when an order placed today would arrive before it actually runs
+        out. The buffer is there because sales and deliveries vary; the score
+        tells you how much of it you have already used up.
+      </p>
+
+      <h2>Worked example</h2>
+      <div class="callout">
+        <p>
+          <strong>Example only.</strong> These numbers are made up to show the
+          arithmetic. They are not data from any real store.
+        </p>
+      </div>
+      <p>
+        A store has two products. Both have a 14-day lead time and the store
+        keeps 7 days of safety stock, so each needs 21 days of cover.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th>Product A: leather wallet</th><th>Product B: phone case</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sells per day</td><td>3</td><td>10</td></tr>
+            <tr><td>Price</td><td>$40</td><td>$8</td></tr>
+            <tr><td>Margin</td><td>50%</td><td>30%</td></tr>
+            <tr><td>In stock</td><td>30</td><td>150</td></tr>
+            <tr><td>Days of stock left</td><td>30 &divide; 3 = 10</td><td>150 &divide; 10 = 15</td></tr>
+            <tr><td>Days short of cover</td><td>21 &minus; 10 = 11</td><td>21 &minus; 15 = 6</td></tr>
+            <tr><td>Margin per day of sales</td><td>3 &times; $40 &times; 50% = $60</td><td>10 &times; $8 &times; 30% = $24</td></tr>
+            <tr><td><strong>Profit at risk</strong></td><td>11 &times; $60 = <strong>$660</strong></td><td>6 &times; $24 = <strong>$144</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Product B sells more than three times as many units, so a list sorted
+        by sales puts it first. But Product A has more than four times the
+        profit at risk, and it runs out sooner. Order A first.
+      </p>
+      <p>
+        Notice what the score means for each. Product A has 10 days of stock
+        and a 14-day lead time, so even if you order today it will be empty
+        for about 4 days. Product B has 15 days of stock, so an order placed
+        today should land before it runs out; its $144 reflects the safety
+        buffer it has lost, not sales it will certainly miss.
+      </p>
+
+      <h2>What this number leaves out</h2>
+      <p>Profit at risk is deliberately narrow. It does not count:</p>
+      <ul>
+        <li>customers who do not come back,</li>
+        <li>ad spend that keeps sending people to an empty product page,</li>
+        <li>the effort of handling back-orders.</li>
+      </ul>
+      <p>
+        Those costs are real but hard to measure for a single store, so we do
+        not guess at them. Treat the score as a way to rank what to reorder
+        first, not as a measure of what a stockout would cost you in total.
+      </p>
+      <p>
+        It also depends on the margin you enter. If you have not set one, the
+        number rests on a default, so set your real margin for the products
+        that matter.
+      </p>
+
+      <h2>Getting this number for every product</h2>
+      <p>
+        Reorder Radar works out profit at risk for every product in your
+        store, from your products and the last 60 days of orders, and ranks
+        the list by it. Each row also shows days of stock left, how many to
+        reorder and, once it is close, the date to order by. Each forecast is
+        labelled high, medium or low confidence, depending on how much sales
+        history it has.
+      </p>
+      <p>
+        You can set margin and lead time per product, or import them from a
+        CSV file, so the ranking reflects your real costs. To set the reorder
+        timing itself, see
+        <a href="/guides/reorder-points-small-store/">How to set reorder points in a small store</a>.
+      </p>
+      <p>
+        It does not create purchase orders or handle multiple locations; it
+        answers one question well: what to reorder first, and what waiting
+        costs.
+      </p>
+
+      <div class="cta">
+        <a href="https://apps.shopify.com/reorder-radar?utm_source=landing&utm_medium=web&utm_campaign=guide-stockout-cost-bottom" data-umami-event="install-guide-stockout-cost-bottom" class="btn">See your profit at risk free</a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 24px;">
+        <div class="footer-links">
+          <a href="/faq/">FAQ</a>
+          <a href="/guides/">Guides</a>
+          <a href="/vs/stocky/">Reorder Radar vs Stocky</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Service</a>
+        </div>
+        <p>Built by Happy Software</p>
+      </div>
+    </footer>
+  </body>
+</html>

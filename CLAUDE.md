@@ -19,7 +19,13 @@ Workspace status and history: `architecture/STATUS.md`,
 - The free-tier number matches the app: `FREE_PLAN_PRODUCT_LIMIT` in
   `reorder_radar/app/constants.ts` (50 today). It is repeated in
   `index.html`, `faq/index.html` (visible text and the JSON-LD FAQ block)
-  and `vs/stocky/index.html`. Pro is $49/month. Change them together.
+  and `vs/stocky/index.html`. Growth is $14.99/month (unlimited products)
+  and Pro $49/month (Growth plus the weekly email); both appear on the home,
+  FAQ and Stocky pages. Change them together.
+- Stocky wording follows `reorder_radar/docs/growth/DECISIONS.md` D-005:
+  "reorder suggestions after Stocky", never "Stocky replacement".
+- Guides under `guides/` are generated from the `reorder_radar`
+  `docs/growth/drafts/seo-*.md` drafts; edit the HTML directly now.
 - Every App Store link carries
   `?utm_source=landing&utm_medium=web&utm_campaign=<page>-<cta>` and a
   matching `data-umami-event="install-<page>-<cta>"`. A new CTA gets a new,

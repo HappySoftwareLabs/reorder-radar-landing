@@ -443,10 +443,17 @@
 
       .pricing-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 28px;
-        max-width: 780px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        max-width: 1040px;
         margin: 0 auto;
+      }
+
+      @media (max-width: 960px) {
+        .pricing-grid {
+          grid-template-columns: 1fr;
+          max-width: 440px;
+        }
       }
 
       .price-card {
@@ -801,10 +808,10 @@
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
               </svg>
             </div>
-            <h3>Unlimited Tracking <span class="pro-badge">Pro</span></h3>
+            <h3>Unlimited Tracking <span class="pro-badge">Growth</span></h3>
             <p>
-              Monitor your entire product catalog with no limits. Free plan
-              covers up to 50 products to get you started.
+              Monitor your entire product catalog with no limits, from $14.99
+              a month. The Free plan covers your top 50 products.
             </p>
           </div>
         </div>
@@ -868,11 +875,34 @@
               >Install Free</a
             >
           </div>
-          <!-- Pro -->
+          <!-- Growth -->
           <div class="price-card featured">
             <div class="card-badge">Best Value</div>
+            <h3>Growth</h3>
+            <p>For stores with more than 50 products</p>
+            <div class="price">$14.99<span>/mo</span></div>
+            <ul>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Unlimited tracked products
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Reorder forecasting dashboard
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                Configurable safety buffer
+              </li>
+            </ul>
+            <a href="https://apps.shopify.com/reorder-radar?utm_source=landing&utm_medium=web&utm_campaign=home-pricing-growth" data-umami-event="install-home-pricing-growth" class="btn"
+              >Start Growth</a
+            >
+          </div>
+          <!-- Pro -->
+          <div class="price-card">
             <h3>Pro</h3>
-            <p>For growing stores</p>
+            <p>Growth, plus a weekly reorder email</p>
             <div class="price">$49<span>/mo</span></div>
             <ul>
               <li>
@@ -891,12 +921,8 @@
                 <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
                 Weekly email digest
               </li>
-              <li>
-                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
-                Priority support
-              </li>
             </ul>
-            <a href="https://apps.shopify.com/reorder-radar?utm_source=landing&utm_medium=web&utm_campaign=home-pricing-pro" data-umami-event="install-home-pricing-pro" class="btn"
+            <a href="https://apps.shopify.com/reorder-radar?utm_source=landing&utm_medium=web&utm_campaign=home-pricing-pro" data-umami-event="install-home-pricing-pro" class="btn btn-outline"
               >Start Pro</a
             >
           </div>
@@ -923,6 +949,7 @@
       <div class="container">
         <div class="footer-links">
           <a href="/faq/">FAQ</a>
+          <a href="/guides/">Guides</a>
           <a href="/vs/stocky/">Reorder Radar vs Stocky</a>
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms of Service</a>
