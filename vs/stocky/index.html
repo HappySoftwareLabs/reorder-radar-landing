@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reorder Radar vs Stocky &mdash; Stocky Replacement for Reorder Planning</title>
+    <title>Reorder Radar vs Stocky &mdash; Reorder Suggestions After Stocky</title>
     <meta
       name="description"
       content="Stocky was switched off on August 31, 2026. An honest comparison of Reorder Radar and Stocky for reorder planning, including what Reorder Radar doesn&#x27;t do."
     />
     <link rel="canonical" href="https://radar.happy.software/vs/stocky/" />
-    <meta property="og:title" content="Reorder Radar vs Stocky &mdash; Stocky Replacement for Reorder Planning" />
+    <meta property="og:title" content="Reorder Radar vs Stocky &mdash; Reorder Suggestions After Stocky" />
     <meta property="og:description" content="Stocky was switched off on August 31, 2026. An honest comparison of Reorder Radar and Stocky for reorder planning, including what Reorder Radar doesn&#x27;t do." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://radar.happy.software/vs/stocky/" />
@@ -364,19 +364,19 @@
     <main class="legal">
 
       <h1>Reorder Radar vs Stocky</h1>
-      <p class="last-updated">Last updated: October 2026</p>
+      <p class="last-updated">Last updated: December 2026</p>
       <p class="lede">
         Shopify switched Stocky off on August 31, 2026. If you used it to
         decide what to reorder, here's how Reorder Radar compares. We build
-        Reorder Radar, so we'll also say where it isn't a replacement.
+        Reorder Radar, so we'll also say what it doesn't do.
       </p>
 
       <div class="callout">
         <p>
           <strong>What happened to Stocky?</strong> Shopify's guide says that
-          as of August 31, 2026, Stocky is no longer available. You have
-          read-only access to export your data for at least 90 days after
-          that date. Shopify also notes that suppliers can't be exported from
+          as of August 31, 2026, Stocky is no longer available, with
+          read-only access to export data for at least 90 days after that
+          date. Shopify also notes that suppliers can't be exported from
           Stocky, and that historical purchase orders can't be imported into
           Shopify.
           <a href="https://help.shopify.com/en/manual/products/inventory/transitioning-from-stocky">Read Shopify's transition guide</a>.
@@ -385,12 +385,12 @@
 
       <h2>The short version</h2>
       <p>
-        <strong>Reorder Radar replaces Stocky's &ldquo;what should I reorder,
+        <strong>Reorder Radar covers Stocky's &ldquo;what should I reorder,
         and when?&rdquo; job.</strong> It forecasts from your Shopify sales
         and ranks products by how much profit you'd lose if they ran out.
       </p>
       <p>
-        <strong>It doesn't replace Stocky's purchasing workflow.</strong>
+        <strong>It is not a Stocky replacement for purchasing.</strong>
         There are no purchase orders, stock transfers or stocktakes. If you
         need those, use a dedicated purchasing or inventory tool, or
         Shopify's own purchase orders and transfers. Reorder Radar can run
@@ -408,13 +408,13 @@
             <tr><td>Reorder alerts ranked by profit at risk</td><td>Low-stock report (reorder point, lead time, need)</td><td>Yes: every product ranked by estimated lost profit</td></tr>
             <tr><td>Stockout date and order-by date</td><td>Reorder point calculated from lead time and daily sales</td><td>Yes, from sales velocity, lead time and safety stock</td></tr>
             <tr><td>Recommended reorder quantity</td><td>&ldquo;Need&rdquo; column in the low-stock report</td><td>Yes</td></tr>
-            <tr><td>Lead time and margin per product</td><td>Lead time per vendor</td><td>Store-wide defaults, plus overrides on any product</td></tr>
+            <tr><td>Lead time and margin per product</td><td>Lead time per vendor</td><td>Per product, per supplier, or a store-wide default</td></tr>
             <tr><td>Weekly email of what to reorder</td><td>&mdash;</td><td>Yes (Pro)</td></tr>
             <tr><td>Purchase orders</td><td>Yes</td><td>No</td></tr>
             <tr><td>Vendor records and contacts</td><td>Yes</td><td>No</td></tr>
             <tr><td>Stock transfers and stocktakes</td><td>Yes</td><td>No</td></tr>
             <tr><td>Per-location forecasts</td><td>&mdash;</td><td>No: forecasts use total stock across locations</td></tr>
-            <tr><td>Price</td><td>No longer offered</td><td>Free for up to 50 products. Pro $49/month, unlimited</td></tr>
+            <tr><td>Price</td><td>No longer offered</td><td>Free for your top 50 products. Growth $14.99/month, unlimited. Pro $49/month adds the weekly email</td></tr>
           </tbody>
         </table>
       </div>
@@ -443,14 +443,17 @@
       <h2>Moving from Stocky: a checklist</h2>
       <ul>
         <li>
-          <strong>Export what you can now.</strong> Download your purchase
-          order reports, stocktakes and cost data from Stocky's reports while
-          the read-only window is open.
+          <strong>Find your Stocky export.</strong> If you exported product
+          or cost data, Reorder Radar can import a CSV with supplier, lead
+          time and unit cost columns. It matches rows by variant ID, SKU or
+          barcode, and turns a unit cost into a margin using your current
+          price.
         </li>
         <li>
-          <strong>Note your vendor lead times.</strong> In Stocky they're
-          set per vendor, and Shopify says suppliers can't be exported. Write
-          them down or take a screenshot.
+          <strong>Note your supplier lead times.</strong> Shopify says
+          suppliers can't be exported from Stocky. If they aren't in your
+          export, add them to the CSV, or set a lead time on each product in
+          the app.
         </li>
         <li>
           <strong>Install Reorder Radar.</strong> It syncs your products,
@@ -484,7 +487,8 @@
       <h3>How much does it cost?</h3>
       <p>
         The Free plan covers your top 50 products, ranked by profit at risk.
-        Pro is $49/month for unlimited products and the weekly email digest.
+        Growth is $14.99/month for unlimited products. Pro is $49/month and
+        adds the weekly email digest.
       </p>
       <h3>Have more questions?</h3>
       <p>
@@ -502,6 +506,7 @@
       <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 24px;">
         <div class="footer-links">
           <a href="/faq/">FAQ</a>
+          <a href="/guides/">Guides</a>
           <a href="/vs/stocky/">Reorder Radar vs Stocky</a>
           <a href="/privacy.html">Privacy Policy</a>
           <a href="/terms.html">Terms of Service</a>
