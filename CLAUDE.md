@@ -1,8 +1,9 @@
 # reorder-radar-landing — agent guide
 
 Static marketing site for the Reorder Radar Shopify app, live at
-https://radar.happy.software. Hand-written HTML with inline CSS, no build
-step, no dependencies. Its one job: send visitors to the App Store listing.
+https://radar.happy.software. Hand-written HTML and one shared stylesheet,
+no build step, no dependencies. Its one job: send visitors to the App Store
+listing.
 Workspace status and history: `architecture/STATUS.md`,
 `architecture/repos/reorder-radar-landing.md`.
 
@@ -42,8 +43,12 @@ Workspace status and history: `architecture/STATUS.md`,
 - Pages are directories (`faq/index.html` is served as `/faq/`); link them
   with the trailing slash. Legal pages stay at `/privacy.html` and
   `/terms.html`.
-- CSS is duplicated inline in every page; a design-token change touches
-  each file.
+- Shared styles live in `assets/site.css` (tokens, nav, footer, stock-card
+  component, the `main.legal` article shell). Pages keep only
+  page-specific CSS inline; `index.html` has the home-page layout. Fonts
+  are self-hosted in `assets/fonts/` so no third party sees visitors.
+- Design intent: `PRODUCT.md` (product truth, claim limits) and
+  `.impeccable/surfaces/index-html.md` (the "stock cards" direction).
 
 ## Deploy
 

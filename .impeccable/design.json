@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T02:51:05+00:00",
+  "title": "Design System: Reorder Radar",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(98.5% 0.004 91.4)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#222220",
+          "#3b3a39",
+          "#565553",
+          "#81807e",
+          "#aeaeac",
+          "#d5d4d2",
+          "#efeeed"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Paper Deep",
+        "canonical": "oklch(95.5% 0.011 89.7)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#23221e",
+          "#3c3a36",
+          "#57554f",
+          "#828079",
+          "#b0aea8",
+          "#d6d4d0",
+          "#f0eeeb"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card Stock",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#222222",
+          "#3a3a3a",
+          "#555555",
+          "#808080",
+          "#aeaeae",
+          "#d4d4d4",
+          "#eeeeee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(91.1% 0.016 86.4)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#24211d",
+          "#3d3a34",
+          "#59554d",
+          "#848077",
+          "#b1aea6",
+          "#d7d4ce",
+          "#f0eee9"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "oklch(83.2% 0.025 85.8)",
+        "tonalRamp": [
+          "#0d0b06",
+          "#25211a",
+          "#3f3a30",
+          "#5b5548",
+          "#867f71",
+          "#b3ada1",
+          "#d8d4ca",
+          "#f2eee6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(25.8% 0.025 258.3)",
+        "tonalRamp": [
+          "#080b10",
+          "#1d2229",
+          "#353b44",
+          "#4e5662",
+          "#78818f",
+          "#a7afba",
+          "#cfd5de",
+          "#eaeff6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(41.7% 0.025 257.5)",
+        "tonalRamp": [
+          "#080b10",
+          "#1d2229",
+          "#353b44",
+          "#4e5661",
+          "#78818e",
+          "#a7afba",
+          "#cfd5de",
+          "#eaeff6"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "oklch(52.6% 0.019 259.4)",
+        "tonalRamp": [
+          "#090b0f",
+          "#1e2227",
+          "#363b42",
+          "#50565f",
+          "#7a818b",
+          "#a9aeb7",
+          "#d0d4dc",
+          "#ebeff4"
+        ]
+      },
+      "red": {
+        "role": "status",
+        "displayName": "Stamp Red",
+        "canonical": "oklch(52.0% 0.159 32.0)",
+        "tonalRamp": [
+          "#220000",
+          "#440600",
+          "#6a1a0c",
+          "#922e1e",
+          "#c95844",
+          "#ee927f",
+          "#ffbfaf",
+          "#ffded0"
+        ]
+      },
+      "red-tint": {
+        "role": "status",
+        "displayName": "Red Wash",
+        "canonical": "oklch(94.7% 0.021 36.0)",
+        "tonalRamp": [
+          "#0f0a08",
+          "#27201e",
+          "#423835",
+          "#5f524e",
+          "#8b7c78",
+          "#b7aba7",
+          "#dcd2cf",
+          "#f5ecea"
+        ]
+      },
+      "ochre": {
+        "role": "status",
+        "displayName": "Ochre",
+        "canonical": "oklch(50.8% 0.106 72.6)",
+        "tonalRamp": [
+          "#170700",
+          "#331b00",
+          "#533300",
+          "#744c09",
+          "#a47636",
+          "#cca777",
+          "#edcfa9",
+          "#ffeacc"
+        ]
+      },
+      "ochre-mark": {
+        "role": "status",
+        "displayName": "Ochre Mark",
+        "canonical": "oklch(72.3% 0.137 79.2)",
+        "tonalRamp": [
+          "#180600",
+          "#351b00",
+          "#553200",
+          "#774b00",
+          "#a87500",
+          "#d0a762",
+          "#f0cf9a",
+          "#ffeac0"
+        ]
+      },
+      "ochre-tint": {
+        "role": "status",
+        "displayName": "Ochre Wash",
+        "canonical": "oklch(95.8% 0.032 85.5)",
+        "tonalRamp": [
+          "#0e0b05",
+          "#262117",
+          "#403a2d",
+          "#5c5444",
+          "#887f6c",
+          "#b5ad9d",
+          "#dad4c7",
+          "#f3eee4"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Ledger Green",
+        "canonical": "oklch(47.1% 0.095 158.9)",
+        "tonalRamp": [
+          "#001005",
+          "#012917",
+          "#11452d",
+          "#256344",
+          "#4d906d",
+          "#88bc9e",
+          "#b7e0c8",
+          "#d7f8e4"
+        ]
+      },
+      "green-dark": {
+        "role": "primary",
+        "displayName": "Ledger Green Deep",
+        "canonical": "oklch(40.1% 0.082 158.5)",
+        "tonalRamp": [
+          "#001006",
+          "#082819",
+          "#1b442f",
+          "#2f6146",
+          "#578e6f",
+          "#8ebaa0",
+          "#bcdec9",
+          "#dbf7e5"
+        ]
+      },
+      "green-tint": {
+        "role": "status",
+        "displayName": "Green Wash",
+        "canonical": "oklch(94.7% 0.016 160.6)",
+        "tonalRamp": [
+          "#090c0a",
+          "#1e2320",
+          "#363c38",
+          "#4f5853",
+          "#79837d",
+          "#a8b0ab",
+          "#cfd6d2",
+          "#ebf0ed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one h1 per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 and card-level headings."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Profit-at-risk and price figures."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Section-head and page-head paragraphs."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Status band text and risk labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(28, 36, 48, 0.05), 0 8px 24px rgba(28, 36, 48, 0.06)",
+        "purpose": "Resting lift for stock cards, shots, callouts, CTA boxes and guide list items."
+      },
+      {
+        "name": "card-featured",
+        "value": "0 1px 2px rgba(28, 36, 48, 0.05), 0 14px 36px rgba(29, 107, 71, 0.12)",
+        "purpose": "Featured Growth plan card only."
+      },
+      {
+        "name": "button",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 2px 6px rgba(29, 107, 71, 0.22)",
+        "purpose": "Primary button at rest."
+      },
+      {
+        "name": "button-hover",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 6px 14px rgba(29, 107, 71, 0.25)",
+        "purpose": "Primary button hover with a 1px lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions and entrances."
+      },
+      {
+        "name": "hover",
+        "value": "0.2s",
+        "purpose": "Button, guide-list and link hover transitions."
+      },
+      {
+        "name": "deal",
+        "value": "0.9s, staggered 0.08s per card",
+        "purpose": "Hero deck cards rise 18px and fade in."
+      },
+      {
+        "name": "fill",
+        "value": "1.2s after 0.35s",
+        "purpose": "Days-left meters scale in from the left."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition none",
+        "purpose": "prefers-reduced-motion disables all motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "deck-scroll",
+        "value": "620px"
+      },
+      {
+        "name": "nav-compact",
+        "value": "760px"
+      },
+      {
+        "name": "stack",
+        "value": "860px"
+      },
+      {
+        "name": "two-up",
+        "value": "1020px"
+      },
+      {
+        "name": "container",
+        "value": "1160px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ledger Green install button; every App Store CTA.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Install free on Shopify <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:12px 22px; border-radius:8px; background:var(--green, #1d6b47); color:#fff; font-family:\"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif; font-weight:650; font-size:1rem; line-height:1.2; text-decoration:none; border:1px solid var(--green, #1d6b47); box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 2px 6px rgba(29,107,71,.22); transition:background .2s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s cubic-bezier(.16,1,.3,1); cursor:pointer; } .ds-btn:hover { background:var(--green-dark, #155537); border-color:var(--green-dark, #155537); transform:translateY(-1px); box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 6px 14px rgba(29,107,71,.25); } .ds-btn:active { transform:translateY(0); } .ds-btn:focus-visible { outline:3px solid var(--ochre-mark, #d39a2a); outline-offset:3px; } .ds-btn svg { width:18px; height:18px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Card-stock secondary button for Free/Pro plans and the Stocky link.",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\">Reorder Radar vs Stocky</a>",
+      "css": ".ds-btn-quiet { display:inline-flex; align-items:center; min-height:48px; padding:12px 22px; border-radius:8px; background:var(--card, #fff); color:var(--ink, #1c2430); border:1px solid var(--line-strong, #cfc7b6); font-family:\"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif; font-weight:650; font-size:1rem; text-decoration:none; transition:background .2s cubic-bezier(.16,1,.3,1); cursor:pointer; } .ds-btn-quiet:hover { background:var(--paper-deep, #f3f0e8); border-color:var(--ink-2, #444d5a); } .ds-btn-quiet:active { background:var(--line, #e6e1d6); } .ds-btn-quiet:focus-visible { outline:3px solid var(--ochre-mark, #d39a2a); outline-offset:3px; }"
+    },
+    {
+      "name": "Stock Card",
+      "kind": "card",
+      "refersTo": "stock-card",
+      "description": "The signature component: status band, figure, ruled ledger, days-left meter, confidence.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-band\"><span class=\"ds-band-status\">Order now</span><span class=\"ds-rank\">#1</span></div><div class=\"ds-body\"><h3 class=\"ds-title\">Trail Runner Pro Shoes</h3><span class=\"ds-sku\">SKU TRP-001</span><span class=\"ds-risk-label\">Profit at risk</span><span class=\"ds-risk-value\">$7,635</span><dl class=\"ds-ledger\"><div><dt>In stock</dt><dd>12</dd></div><div><dt>Sells per day</dt><dd>11.3</dd></div><div><dt>Days left</dt><dd class=\"ds-now\">2</dd></div></dl><div class=\"ds-meter\" aria-hidden=\"true\"><span></span></div><dl class=\"ds-ledger\"><div><dt>Reorder</dt><dd>98 units</dd></div><div><dt>Order by</dt><dd class=\"ds-now\">Now</dd></div><div><dt>Confidence</dt><dd><span class=\"ds-chip-high\">High</span></dd></div></dl></div></article>",
+      "css": ".ds-card { width:260px; font-family:\"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif; color:var(--ink, #1c2430); background:var(--card, #fff); border:1px solid var(--line, #e6e1d6); border-radius:12px; box-shadow:0 1px 2px rgba(28,36,48,.05), 0 8px 24px rgba(28,36,48,.06); overflow:hidden; } .ds-band { display:flex; justify-content:space-between; padding:10px 16px; font-size:.8125rem; font-weight:700; letter-spacing:.02em; background:var(--red-tint, #fbe9e4); color:var(--red, #b23a26); border-bottom:1px solid #f1cfc6; } .ds-band-status { display:inline-flex; align-items:center; gap:8px; } .ds-band-status::before { content:\"\"; width:8px; height:8px; border-radius:50%; background:currentColor; } .ds-rank { color:var(--muted, #646b76); font-weight:650; } .ds-body { padding:18px 18px 6px; } .ds-title { font-size:1.0625rem; font-weight:700; letter-spacing:-.01em; margin:0; } .ds-sku { color:var(--muted, #646b76); font-size:.8125rem; } .ds-risk-label { display:block; margin-top:16px; font-size:.8125rem; font-weight:600; color:var(--muted, #646b76); } .ds-risk-value { display:block; font-size:2.125rem; font-weight:800; letter-spacing:-.03em; line-height:1.1; } .ds-ledger { margin:14px 0 0; } .ds-ledger div { display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid var(--line, #e6e1d6); font-size:.9375rem; } .ds-ledger dt { color:var(--ink-2, #444d5a); } .ds-ledger dd { margin:0; font-weight:700; } .ds-now { color:var(--red, #b23a26); } .ds-meter { height:6px; margin:2px 0 12px; border-radius:3px; background:var(--paper-deep, #f3f0e8); overflow:hidden; } .ds-meter span { display:block; height:100%; width:4.4%; background:var(--red, #b23a26); border-radius:3px; } .ds-chip-high { padding:2px 9px; border-radius:999px; font-size:.75rem; font-weight:700; background:var(--ink, #1c2430); color:#fff; }"
+    },
+    {
+      "name": "Status Bands",
+      "kind": "custom",
+      "refersTo": "band-now",
+      "description": "The four band states: now, soon, covered, neutral.",
+      "html": "<div class=\"ds-bands\"><div class=\"ds-b ds-b-now\">Order now</div><div class=\"ds-b ds-b-soon\">Order soon</div><div class=\"ds-b ds-b-ok\">Covered</div><div class=\"ds-b ds-b-neutral\">It reads</div></div>",
+      "css": ".ds-bands { display:grid; gap:8px; width:260px; font-family:\"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif; } .ds-b { display:flex; align-items:center; gap:8px; padding:10px 16px; font-size:.8125rem; font-weight:700; letter-spacing:.02em; border:1px solid; border-radius:8px; } .ds-b::before { content:\"\"; width:8px; height:8px; border-radius:50%; background:currentColor; } .ds-b-now { background:var(--red-tint, #fbe9e4); color:var(--red, #b23a26); border-color:#f1cfc6; } .ds-b-soon { background:var(--ochre-tint, #fbf0d9); color:var(--ochre, #8a5a06); border-color:#efd9a8; } .ds-b-ok { background:var(--green-tint, #e5f1ea); color:var(--green, #1d6b47); border-color:#c9e0d3; } .ds-b-neutral { background:var(--paper-deep, #f3f0e8); color:var(--ink-2, #444d5a); border-color:var(--line, #e6e1d6); } .ds-b-neutral::before { display:none; }"
+    },
+    {
+      "name": "Confidence Chips",
+      "kind": "chip",
+      "refersTo": "chip-confidence-high",
+      "description": "Confidence as ink weight: solid high, outline medium.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip ds-chip-hi\">High</span><span class=\"ds-chip ds-chip-med\">Medium</span></div>",
+      "css": ".ds-chips { display:flex; gap:10px; font-family:\"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif; } .ds-chip { display:inline-block; padding:2px 9px; border-radius:999px; font-size:.75rem; font-weight:700; letter-spacing:.01em; } .ds-chip-hi { background:var(--ink, #1c2430); color:#fff; } .ds-chip-med { border:1px solid var(--ink-2, #444d5a); color:var(--ink-2, #444d5a); }"
+    },
+    {
+      "name": "Worked Row with Leader Caption",
+      "kind": "custom",
+      "refersTo": "stock-card",
+      "description": "A ledger cell joined by a dashed leader to the caption that shows its working.",
+      "html": "<div class=\"ds-work\"><div class=\"ds-first\" style=\"display:contents\"><div class=\"ds-cell\"><span class=\"k\">Days of stock</span><span class=\"v\">9</span></div><p class=\"ds-cap\"><span><b>36 &divide; 4.</b> How long the shelf lasts at today's pace.</span></p></div><div class=\"ds-last\" style=\"display:contents\"><div class=\"ds-cell\"><span class=\"k\">Profit at risk</span><span class=\"v\">$960</span></div><p class=\"ds-cap\"><span><b>4 &times; $40 &times; 50% &times; 12 days short.</b></span></p></div></div>",
+      "css": ".ds-work { display:grid; grid-template-columns:240px 1fr; font-family:\"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif; max-width:620px; } .ds-cell { display:flex; justify-content:space-between; gap:16px; padding:14px 22px; background:var(--card, #fff); border:1px solid var(--line, #e6e1d6); border-bottom:0; } .ds-cell .k { color:var(--ink-2, #444d5a); } .ds-cell .v { font-weight:750; } .ds-last .ds-cell { border-bottom:1px solid var(--line, #e6e1d6); border-radius:0 0 12px 12px; background:var(--red-tint, #fbe9e4); } .ds-last .ds-cell .v { font-size:1.75rem; color:var(--red, #b23a26); letter-spacing:-.02em; } .ds-first .ds-cell { border-radius:12px 12px 0 0; } .ds-cap { position:relative; margin:0; display:flex; align-items:center; padding:10px 0 10px 64px; color:var(--ink-2, #444d5a); font-size:.9688rem; line-height:1.5; } .ds-cap::before { content:\"\"; position:absolute; left:0; top:50%; width:48px; border-top:1px dashed var(--line-strong, #cfc7b6); } .ds-cap::after { content:\"\"; position:absolute; left:-4px; top:calc(50% - 3.5px); width:7px; height:7px; border-radius:50%; background:var(--ink-2, #444d5a); } .ds-cap b { color:var(--ink, #1c2430); }"
+    },
+    {
+      "name": "Site Navigation",
+      "kind": "nav",
+      "description": "Sticky translucent paper bar with logo, text links and small install button.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\"><i></i>Reorder Radar</a><div class=\"ds-links\"><a class=\"l\" href=\"#\">How it works</a><a class=\"l\" href=\"#\" aria-current=\"page\">FAQ</a><a class=\"ds-sm\" href=\"#\">Install</a></div></nav>",
+      "css": ".ds-nav { display:flex; align-items:center; justify-content:space-between; gap:24px; height:68px; padding:0 24px; background:rgba(251,250,247,.92); backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--line, #e6e1d6); font-family:\"Schibsted Grotesk\", ui-sans-serif, system-ui, sans-serif; } .ds-logo { display:inline-flex; align-items:center; gap:10px; color:var(--ink, #1c2430); font-weight:750; font-size:1.125rem; letter-spacing:-.02em; text-decoration:none; } .ds-logo i { width:30px; height:30px; border-radius:7px; background:var(--green, #1d6b47); } .ds-links { display:flex; align-items:center; gap:28px; } .ds-links a.l { color:var(--ink-2, #444d5a); font-weight:550; font-size:.9688rem; text-decoration:none; } .ds-links a.l:hover, .ds-links a.l[aria-current] { color:var(--ink, #1c2430); text-decoration:underline; } .ds-links a.l:focus-visible, .ds-sm:focus-visible { outline:3px solid var(--ochre-mark, #d39a2a); outline-offset:3px; } .ds-sm { display:inline-flex; align-items:center; min-height:40px; padding:8px 16px; border-radius:8px; background:var(--green, #1d6b47); color:#fff; font-weight:650; font-size:.9375rem; text-decoration:none; } .ds-sm:hover { background:var(--green-dark, #155537); } .ds-sm:active { transform:translateY(1px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stock Card Drawer",
+    "overview": "Every product is an index card in a drawer: white card stock on warm paper, a coloured status band along the top, ruled rows underneath, and the working written out beside the answer. The site sells by showing the cards, not by describing them. The hero is a dealt row of four ranked cards; the home page's second act takes one card apart line by line with leader-line captions; the scope and pricing sections reuse the same card so the whole site reads as one drawer.\n\nThe register is a careful shopkeeper's ledger, not a SaaS dashboard: light paper ground, deep ink navy type, one grotesk family, colour spent only on status. Trust comes from arithmetic on the page and labelled example data, never from glow, gradients or big claims. The world explicitly replaces the earlier dark-navy and neon-green template and refuses the bare headline-over-screenshot page.",
+    "keyCharacteristics": [
+      "Warm paper ground (`paper`) with white card stock and fine warm-grey rules.",
+      "Status lives in a full-width band across each card's top edge: red now, ochre soon, green covered, paper-deep neutral.",
+      "Ruled ledger rows (key left, bold value right) inside every card.",
+      "Leader-line captions that name what each field means and how it is worked out.",
+      "Confidence shown as ink weight: solid ink chip for high, hairline outline for medium.",
+      "One family, Schibsted Grotesk, self-hosted, heavy weights for figures."
+    ],
+    "rules": [
+      {
+        "name": "The Colour Means Status Rule",
+        "body": "Red, ochre and green appear only on a band, meter, value or figure that states a stock status (green also marks the one action); headings, section grounds and decoration stay paper and ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Dark Ground Rule",
+        "body": "No section or page sits on a dark fill; ink is for type and the high-confidence chip only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Resting Card Rule",
+        "body": "Shadows stay soft, ink-tinted and low; no hard offset shadows and no coloured glows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do show the working: every figure on a card or in copy should have its inputs visible nearby, as ledger rows or a leader caption.",
+      "Do label demo numbers as example data (the dashed \"Example store\" tag and a muted note) wherever cards or screenshots show figures.",
+      "Do reuse the stock card (band, body, ledger) for any new grouped content before inventing a new container.",
+      "Do keep status colour on bands, meters and values: Stamp Red (#b23a26) now, Ochre (#8a5a06) soon, Ledger Green (#1d6b47) covered.",
+      "Do set body text in Ink 2 (#444d5a) or Ink (#1c2430) on Paper (#fbfaf7) or Card Stock (#ffffff).",
+      "Do use dashed Rule Strong (#cfc7b6) strokes only for annotation."
+    ],
+    "donts": [
+      "Don't put any section on a dark ground or add gradients, neon or glow; the old dark-navy and neon-green template is retired.",
+      "Don't use Ochre Mark (#d39a2a) for text.",
+      "Don't add kickers or eyebrow labels above headings; section heads are a heading and an optional lede.",
+      "Don't add hard offset shadows; the only lift is the soft resting shadow.",
+      "Don't introduce a second typeface or a system display face; Schibsted Grotesk carries every role.",
+      "Don't show reviews, install counts, logos or market statistics that the product does not have."
+    ]
+  }
+}
