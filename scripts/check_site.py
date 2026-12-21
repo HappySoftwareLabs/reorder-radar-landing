@@ -4,7 +4,9 @@
 Fails when:
   - an internal href/src in any .html file points at a file that is not
     in the repo, or
-  - a <loc> in sitemap.xml maps to no file.
+  - a <loc> in sitemap.xml maps to no file, or
+  - a same-page "#fragment" link (such as the skip link) names no id on
+    that page.
 
 Paths resolve the way the live nginx does: "/faq/" -> faq/index.html,
 "/terms" -> terms, terms.html or terms/index.html. Absolute links to the
@@ -24,18 +26,21 @@ from urllib.parse import unquote, urlsplit
 
 SITE_HOST = "radar.happy.software"
 SKIP_SCHEMES = {"mailto", "tel", "data", "javascript"}
-SKIP_DIRS = {".git", ".claude", "node_modules", "graphify-out"}
+SKIP_DIRS = {".git", ".claude", ".impeccable", "node_modules", "graphify-out"}
 
 
 class LinkCollector(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[tuple[int, str]] = []
+        self.ids: set[str] = set()
 
     def handle_starttag(self, tag, attrs):
         for name, value in attrs:
             if name in ("href", "src") and value is not None:
                 self.links.append((self.getpos()[0], value.strip()))
+            elif name == "id" and value:
+                self.ids.add(value.strip())
 
 
 def internal_path(url: str) -> str | None:
@@ -85,6 +90,11 @@ def check_html(root: Path) -> tuple[list[str], int]:
         collector.feed(html_file.read_text(encoding="utf-8"))
         rel = html_file.relative_to(root)
         for line, url in collector.links:
+            if url.startswith("#") and len(url) > 1:
+                checked += 1
+                if unquote(url[1:]) not in collector.ids:
+                    errors.append(f"{rel}:{line}: broken link {url!r} (no such id on this page)")
+                continue
             path = internal_path(url)
             if path is None:
                 continue
