@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-21T02:54:20.613Z",
+        "reason": "21-day cover label is absolutely positioned below the 6px meter track on white card stock; render checked at 1440 and 390"
+      }
+    ]
+  }
+}
