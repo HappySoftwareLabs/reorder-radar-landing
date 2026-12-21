@@ -10,8 +10,9 @@ Workspace status and history: `architecture/STATUS.md`,
 ## Commands
 
 - `make verify` — runs `scripts/check_site.py` (stdlib Python 3, under a
-  second). Fails on any internal `href`/`src` to a missing file and on any
-  `sitemap.xml` URL with no file. Run it before saying a change is done.
+  second). Fails on any internal `href`/`src` to a missing file, on any
+  `sitemap.xml` URL with no file, and on a same-page `#fragment` link (such
+  as the skip link to `#main`) whose id is missing. Run it before saying a change is done.
 - Preview: `python3 -m http.server 8000`, then open http://localhost:8000/.
   Extensionless paths like `/terms` 404 locally; the live nginx serves them.
 
