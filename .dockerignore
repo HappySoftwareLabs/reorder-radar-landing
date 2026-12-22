@@ -1,0 +1,19 @@
+# What the live site serves. Coolify's static build pack copies the build
+# context into nginx, so this file is an allowlist: everything is dropped,
+# then only the public paths come back. A new public file or directory must
+# be added here; `make verify` fails if a page links to a dropped file or if
+# an internal file (Markdown, scripts, dot-directories) would be served.
+*
+!index.html
+!privacy.html
+!terms.html
+!robots.txt
+!sitemap.xml
+!icon.svg
+!assets
+!faq
+!guides
+!vs
+!screenshots
+# Coolify writes nginx.conf into the context and COPYs it into the image.
+!nginx.conf

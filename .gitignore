@@ -5,3 +5,4 @@ CLAUDE.local.md
 graphify-out
 .impeccable/mocks/
 .impeccable/review/
+__pycache__/
