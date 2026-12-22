@@ -62,6 +62,28 @@ class ServedTest(unittest.TestCase):
         errors = check_site.check_served(root)
         self.assertTrue(any("screenshots/a.png" in e and "not served" in e for e in errors), errors)
 
+    def test_ok_when_a_page_serves_a_video(self):
+        root = make_site(
+            {
+                ".dockerignore": ALLOWLIST,
+                "index.html": '<video poster="assets/p.jpg"><source src="assets/demo.mp4"></video>',
+                "assets/p.jpg": "",
+                "assets/demo.mp4": "",
+            }
+        )
+        self.assertEqual(check_site.check_served(root), [])
+
+    def test_fails_when_a_video_poster_is_dropped(self):
+        root = make_site(
+            {
+                ".dockerignore": ALLOWLIST,
+                "index.html": '<video poster="screenshots/p.jpg"></video>',
+                "screenshots/p.jpg": "",
+            }
+        )
+        errors = check_site.check_served(root)
+        self.assertTrue(any("screenshots/p.jpg" in e and "not served" in e for e in errors), errors)
+
     def test_fails_when_an_internal_file_would_be_served(self):
         root = make_site(
             {

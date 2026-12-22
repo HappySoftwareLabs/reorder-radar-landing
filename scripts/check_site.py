@@ -2,7 +2,7 @@
 """Check the static site for broken internal links (stdlib only).
 
 Fails when:
-  - an internal href/src in any .html file points at a file that is not
+  - an internal href/src/poster in any .html file points at a file that is not
     in the repo, or
   - a <loc> in sitemap.xml maps to no file, or
   - a same-page "#fragment" link (such as the skip link) names no id on
@@ -39,6 +39,7 @@ SKIP_DIRS = {".git", ".claude", ".impeccable", "node_modules", "graphify-out"}
 WEB_SUFFIXES = {
     ".html", ".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif",
     ".ico", ".woff", ".woff2", ".txt", ".xml", ".webmanifest", ".pdf",
+    ".mp4", ".webm", ".vtt",
 }
 INTERNAL_DIRS = {"scripts", "docs"}
 COOLIFY_CONTEXT_FILES = {"nginx.conf"}  # read by Coolify's generated Dockerfile
@@ -52,7 +53,7 @@ class LinkCollector(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for name, value in attrs:
-            if name in ("href", "src") and value is not None:
+            if name in ("href", "src", "poster") and value is not None:
                 self.links.append((self.getpos()[0], value.strip()))
             elif name == "id" and value:
                 self.ids.add(value.strip())
