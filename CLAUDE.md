@@ -12,7 +12,9 @@ Workspace status and history: `architecture/STATUS.md`,
 - `make verify` — runs `scripts/check_site.py` (stdlib Python 3, under a
   second). Fails on any internal `href`/`src` to a missing file, on any
   `sitemap.xml` URL with no file, and on a same-page `#fragment` link (such
-  as the skip link to `#main`) whose id is missing. Run it before saying a change is done.
+  as the skip link to `#main`) whose id is missing. It also checks the
+  served set (below) and runs `scripts/test_check_site.py`. Run it before
+  saying a change is done.
 - Preview: `python3 -m http.server 8000`, then open http://localhost:8000/.
   Extensionless paths like `/terms` 404 locally; the live nginx serves them.
 
@@ -53,8 +55,13 @@ Workspace status and history: `architecture/STATUS.md`,
 
 ## Deploy
 
-- Merging to `master` redeploys the site. The mechanism lives outside this
-  repo (no Dockerfile, workflow or Pages config here; live responses come
-  from nginx). CI only runs `make verify`; it does not deploy.
+- Merging to `master` redeploys the site: Coolify app `radar-landing` in
+  agent-kit's `config/apps.toml`, static build pack on `nginx:alpine`. It
+  copies the whole build context into nginx, so `.dockerignore` is the
+  allowlist of what is public. A new public file or directory must be added
+  there; `make verify` fails if a page links to a dropped file or if an
+  internal file (Markdown, scripts, dot-directories) would be served. CI
+  only runs `make verify`; it does not deploy.
 - Smoke check after deploy: `curl -sI https://radar.happy.software/` should
   return 200; repeat for each changed page and `/sitemap.xml`.
+  `/CLAUDE.md` and `/Makefile` should return 404.
