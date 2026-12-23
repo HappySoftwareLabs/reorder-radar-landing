@@ -46,20 +46,20 @@
       <p>We call that number <strong>profit at risk</strong>.</p>
 
       <h2>The formula</h2>
-      <pre><code>days short of cover = lead time + safety stock &minus; days of stock left, or zero if you already have enough
+      <pre><code>days empty if you order today = lead time &minus; days of stock left, or zero if the delivery arrives in time
+days empty if you order next week = lead time + 7 &minus; days of stock left, or zero
 
-profit at risk = units sold per day &times; price &times; margin &times; days short of cover</code></pre>
+profit at risk = units sold per day &times; price &times; margin &times; (days empty next week &minus; days empty today)</code></pre>
       <p>
-        In words: if you ordered today, how many days would you fall short of
-        the cover you want (enough to last until the delivery lands, plus your
-        safety buffer), and what margin do those days of sales carry?
+        In words: if you put this order off for another week, how many more days
+        would the shelf be empty, and what margin do those days of sales
+        carry?
       </p>
       <p>
-        This is a risk score, not a forecast of lost sales. Days short of
-        cover include the safety buffer, so a product can score above zero
-        even when an order placed today would arrive before it actually runs
-        out. The buffer is there because sales and deliveries vary; the score
-        tells you how much of it you have already used up.
+        It counts only what you can still change. Days you will be empty even if
+        you order this minute are already lost, so they do not add to the
+        score. Safety stock is left out too: it decides when a product
+        joins the list, not what waiting costs.
       </p>
 
       <h2>Worked example</h2>
@@ -71,7 +71,8 @@ profit at risk = units sold per day &times; price &times; margin &times; days sh
       </div>
       <p>
         A store has two products. Both have a 14-day lead time and the store
-        keeps 7 days of safety stock, so each needs 21 days of cover.
+        keeps 7 days of safety stock, so each should be ordered once 21 days
+        of stock are left. Both are past that point.
       </p>
       <div class="table-wrap">
         <table>
@@ -84,23 +85,25 @@ profit at risk = units sold per day &times; price &times; margin &times; days sh
             <tr><td>Margin</td><td>50%</td><td>30%</td></tr>
             <tr><td>In stock</td><td>30</td><td>150</td></tr>
             <tr><td>Days of stock left</td><td>30 &divide; 3 = 10</td><td>150 &divide; 10 = 15</td></tr>
-            <tr><td>Days short of cover</td><td>21 &minus; 10 = 11</td><td>21 &minus; 15 = 6</td></tr>
+            <tr><td>Days empty, order today</td><td>14 &minus; 10 = 4</td><td>0 (arrives in time)</td></tr>
+            <tr><td>Days empty, order next week</td><td>21 &minus; 10 = 11</td><td>21 &minus; 15 = 6</td></tr>
+            <tr><td>Extra days empty</td><td>11 &minus; 4 = 7</td><td>6 &minus; 0 = 6</td></tr>
             <tr><td>Margin per day of sales</td><td>3 &times; $40 &times; 50% = $60</td><td>10 &times; $8 &times; 30% = $24</td></tr>
-            <tr><td><strong>Profit at risk</strong></td><td>11 &times; $60 = <strong>$660</strong></td><td>6 &times; $24 = <strong>$144</strong></td></tr>
+            <tr><td><strong>Profit at risk</strong></td><td>7 &times; $60 = <strong>$420</strong></td><td>6 &times; $24 = <strong>$144</strong></td></tr>
           </tbody>
         </table>
       </div>
       <p>
         Product B sells more than three times as many units, so a list sorted
-        by sales puts it first. But Product A has more than four times the
+        by sales puts it first. But Product A has almost three times the
         profit at risk, and it runs out sooner. Order A first.
       </p>
       <p>
         Notice what the score means for each. Product A has 10 days of stock
         and a 14-day lead time, so even if you order today it will be empty
         for about 4 days. Product B has 15 days of stock, so an order placed
-        today should land before it runs out; its $144 reflects the safety
-        buffer it has lost, not sales it will certainly miss.
+        today should land before it runs out. Its $144 is what you would lose by
+        leaving it until next week.
       </p>
 
       <h2>What this number leaves out</h2>

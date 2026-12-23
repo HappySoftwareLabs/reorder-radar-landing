@@ -37,7 +37,7 @@ subcopy and the green install button plus a reassurance line; directly below,
 spanning the container, a row of four ranked reorder cards (#1–#4 by profit
 at risk) with full anatomy — stock, sold/day, days-left bar with a 21-day
 cover tick (14 lead + 7 safety), reorder qty, order by, confidence — and a
-total line "$8,834 profit at risk" tagged "Example store". The card numbers
+total line "$3,421 profit at risk" tagged "Example store". The card numbers
 are authored, internally consistent with the formula the page teaches (the
 app's demo screenshot predates the current formula, so it is not copied).
 Install is visible without scrolling at 1440×900 and 390×844.

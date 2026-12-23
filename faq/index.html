@@ -42,7 +42,7 @@
           "name": "Do I need to configure anything first?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Reorder Radar starts with defaults: a 14-day lead time, 30% margin, 7 days of safety stock and a 30-day sales window. You can change these in Settings whenever you like."
+            "text": "No. Reorder Radar starts with defaults: a 14-day lead time, 30% margin, 7 days of safety stock, a 60-day sales window and a reorder every month. You can change these in Settings whenever you like."
           }
         },
         {
@@ -58,7 +58,7 @@
           "name": "What is profit at risk?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It's the gross profit you're likely to lose if you don't reorder in time. Reorder Radar estimates how many days you'd be out of stock before a new order could arrive, based on your lead time plus safety stock. It then multiplies that by the product's daily sales and margin: profit at risk = daily sales × price × margin × days out of stock A high figure means a fast-selling, profitable product is about to run out. Zero means you have enough stock to cover your lead time."
+            "text": "It's the gross profit you're likely to lose by waiting another week to reorder. Reorder Radar works out how many days you'd be out of stock if you ordered today, and how many if you ordered a week from now. It multiplies the difference by the product's daily sales and margin: profit at risk = daily sales × price × margin × extra days out of stock. A high figure means a fast-selling, profitable product is about to run out. Zero means a delivery ordered next week would still arrive in time. A product can be on the list at zero, because it is about to eat into your safety stock."
           }
         },
         {
@@ -66,7 +66,7 @@
           "name": "How is sales velocity calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "From your Shopify orders over the window you choose in Settings. Each day's sales are weighted so that recent days count more: sales from about a week ago carry roughly half the weight of today's. A product that is speeding up or slowing down shows the change sooner than it would in a flat average."
+            "text": "From your Shopify orders over the window you choose in Settings. Each day's sales are weighted so that recent days count more: with the default 60-day window, sales from about two weeks ago carry half the weight of today's. Days you were sold out are skipped, and refunds and cancelled orders are taken out. A product that is speeding up or slowing down shows the change sooner than it would in a flat average."
           }
         },
         {
@@ -98,7 +98,7 @@
           "name": "What does Reorder Radar do today?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ranks products by profit at risk, split into Reorder Alerts and Monitoring Calculates sales velocity, days of stock, stockout dates and order-by dates Recommends reorder quantities Has store-wide settings for lead time, margin, safety stock and sales window Lets you override lead time and margin on individual products Updates from Shopify webhooks when orders are created and when products or inventory levels change Sends a weekly email digest on Monday mornings (Growth and Pro)"
+            "text": "Ranks products by profit at risk, split into Reorder Alerts and Monitoring Calculates sales velocity, days of stock, stockout dates and order-by dates Recommends reorder quantities Has store-wide settings for lead time, margin, safety stock, sales window and how often you reorder Lets you override lead time and margin on individual products Updates from Shopify webhooks when orders are created and when products or inventory levels change Sends a weekly email digest on Monday mornings (Growth and Pro)"
           }
         },
         {
@@ -227,15 +227,15 @@
       <h3>How do I install it?</h3>
       <p>Install it from the <a href="https://apps.shopify.com/reorder-radar?utm_source=landing&utm_medium=web&utm_campaign=faq-answer" data-umami-event="install-faq-answer">App Store listing</a>. It asks for read-only access to products, orders and inventory. After install it syncs your products and the last 60 days of orders. You can re-run the sync any time from the <strong>Sync Data</strong> page.</p>
       <h3>Do I need to configure anything first?</h3>
-      <p>No. Reorder Radar starts with defaults: a 14-day lead time, 30% margin, 7 days of safety stock and a 30-day sales window. You can change these in Settings whenever you like.</p>
+      <p>No. Reorder Radar starts with defaults: a 14-day lead time, 30% margin, 7 days of safety stock, a 60-day sales window and a reorder every month. You can change these in Settings whenever you like.</p>
       <h3>Is there a free plan?</h3>
       <p>Yes. The Free plan shows your top 50 products, ranked by profit at risk, with the full forecasting dashboard. Growth is $14.99/month (14-day free trial), removes the product limit and adds a weekly email digest. Pro is $49/month (14-day free trial) and adds a same-day &quot;order today&quot; email.</p>
 
       <h2>How the forecasting works</h2>
       <h3>What is profit at risk?</h3>
-      <p>It's the gross profit you're likely to lose if you don't reorder in time. Reorder Radar estimates how many days you'd be out of stock before a new order could arrive, based on your lead time plus safety stock. It then multiplies that by the product's daily sales and margin:</p><p><code>profit at risk = daily sales &times; price &times; margin &times; days out of stock</code></p><p>A high figure means a fast-selling, profitable product is about to run out. Zero means you have enough stock to cover your lead time.</p>
+      <p>It's the gross profit you're likely to lose by waiting another week to reorder. Reorder Radar works out how many days you'd be out of stock if you ordered today, and how many if you ordered a week from now. It multiplies the difference by the product's daily sales and margin:</p><p><code>profit at risk = daily sales &times; price &times; margin &times; extra days out of stock</code></p><p>A high figure means a fast-selling, profitable product is about to run out. Zero means a delivery ordered next week would still arrive in time. A product can be on the list at zero, because it is about to eat into your safety stock.</p>
       <h3>How is sales velocity calculated?</h3>
-      <p>From your Shopify orders over the window you choose in Settings. Each day's sales are weighted so that recent days count more: sales from about a week ago carry roughly half the weight of today's. A product that is speeding up or slowing down shows the change sooner than it would in a flat average.</p>
+      <p>From your Shopify orders over the window you choose in Settings. Each day's sales are weighted so that recent days count more: with the default 60-day window, sales from about two weeks ago carry half the weight of today's. Days you were sold out are skipped, and refunds and cancelled orders are taken out. A product that is speeding up or slowing down shows the change sooner than it would in a flat average.</p>
       <h3>What is safety stock?</h3>
       <p>Extra days of cover added on top of your lead time, so that a busier-than-usual week or a late delivery doesn't leave you empty. The default is 7 days, and you can change it in Settings. Products with spiky or seasonal demand usually need more.</p>
       <h3>How confident is each forecast?</h3>
@@ -245,7 +245,7 @@
 
       <h2>Features and limits</h2>
       <h3>What does Reorder Radar do today?</h3>
-      <ul><li>Ranks products by profit at risk, split into Reorder Alerts and Monitoring</li><li>Calculates sales velocity, days of stock, stockout dates and order-by dates</li><li>Recommends reorder quantities</li><li>Has store-wide settings for lead time, margin, safety stock and sales window</li><li>Lets you override lead time and margin on individual products</li><li>Updates from Shopify webhooks when orders are created and when products or inventory levels change</li><li>Sends a weekly email digest on Monday mornings (Growth and Pro)</li></ul>
+      <ul><li>Ranks products by profit at risk, split into Reorder Alerts and Monitoring</li><li>Calculates sales velocity, days of stock, stockout dates and order-by dates</li><li>Recommends reorder quantities</li><li>Has store-wide settings for lead time, margin, safety stock, sales window and how often you reorder</li><li>Lets you override lead time and margin on individual products</li><li>Updates from Shopify webhooks when orders are created and when products or inventory levels change</li><li>Sends a weekly email digest on Monday mornings (Growth and Pro)</li></ul>
       <h3>What doesn&#x27;t it do?</h3>
       <ul><li><strong>Purchase orders.</strong> It tells you what to reorder, but doesn't create or send POs.</li><li><strong>Vendor management.</strong> There are no vendor contacts or terms.</li><li><strong>Stock transfers or stocktakes.</strong></li><li><strong>Per-location forecasts.</strong> Forecasts use total stock across all your locations.</li><li><strong>Changes to your store.</strong> Access is read-only.</li></ul>
       <h3>Can I set lead times or margins for individual products?</h3>

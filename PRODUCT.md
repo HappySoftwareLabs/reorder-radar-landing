@@ -27,9 +27,12 @@ to the App Store listing; success is install clicks.
 
 ## Positioning
 
-Products are ranked by profit at risk — the margin lost if an item runs out
-before a reorder can arrive — rather than by units or days alone:
-velocity × price × margin × max(0, lead time + safety stock − days of stock).
+Products are ranked by profit at risk — the margin lost by waiting another
+week to reorder — rather than by units or days alone: velocity × price ×
+margin × (days empty if ordered in 7 days − days empty if ordered today),
+where days empty = max(0, wait + lead time − days of stock).
+Reorder quantity = velocity × (lead time + safety stock + reorder cover) −
+stock − incoming. Source: `reorder_radar/app/services/forecasting.server.ts`.
 
 ## Operating Context
 

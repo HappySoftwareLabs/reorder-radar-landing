@@ -70,6 +70,7 @@
         <li>how fast it sells (units per day),</li>
         <li>how long the supplier takes to deliver (lead time),</li>
         <li>how much buffer you want (safety stock),</li>
+        <li>how often you like to place an order,</li>
         <li>what it is worth to you (margin), so you know which to order
           first.</li>
       </ol>
@@ -89,17 +90,21 @@
       <p>
         A former Stocky user sells a ceramic mug at <strong>4 a day</strong>,
         has <strong>48</strong> in stock, buys from a supplier who takes
-        <strong>10 days</strong>, and keeps <strong>7 days</strong> of safety
-        stock. The mug sells at $24 with a 40% margin.
+        <strong>10 days</strong>, keeps <strong>7 days</strong> of safety
+        stock and orders about once a month. The mug sells at $24 with a 40% margin.
       </p>
       <ul>
         <li>Days of stock left: 48 &divide; 4 = <strong>12 days</strong>.</li>
-        <li>Order by: 12 &minus; 10 = <strong>2 days from now</strong>.</li>
-        <li>Order quantity to cover lead time plus safety stock:
-          4 &times; (10 + 7) &minus; 48 = <strong>20 mugs</strong>.</li>
-        <li>Profit at risk if nothing is ordered: days without stock =
-          17 &minus; 12 = 5, margin per day = 4 &times; $24 &times; 40% =
-          $38.40, so 5 &times; $38.40 = <strong>$192</strong>.</li>
+        <li>Order when 10 + 7 = 17 days of stock are left. The mug has 12, so
+          <strong>order now</strong>.</li>
+        <li>Order quantity to cover lead time, safety stock and the month until
+          the next order: 4 &times; (10 + 7 + 30) &minus; 48 =
+          <strong>140 mugs</strong>.</li>
+        <li>Profit at risk from waiting another week: an order placed today
+          arrives before the mugs run out. Placed in 7 days, it arrives on day
+          17, so 17 &minus; 12 = 5 days without stock. Margin per day = 4
+          &times; $24 &times; 40% = $38.40, so 5 &times; $38.40 =
+          <strong>$192</strong>.</li>
       </ul>
       <p>
         That last number is what tells you whether the mug goes before or

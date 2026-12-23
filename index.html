@@ -566,7 +566,7 @@
           </div>
 
           <div class="deck-head">
-            <h2 class="deck-total"><span class="tag">Sample store</span> 3 products need a reorder &mdash; <strong>$8,834</strong> profit at risk</h2>
+            <h2 class="deck-total"><span class="tag">Sample store</span> 3 products need a reorder &mdash; <strong>$3,421</strong> profit at risk</h2>
             <p class="note">Made-up numbers, worked out with the formula below</p>
           </div>
 
@@ -577,7 +577,7 @@
                 <div class="card-body">
                   <h3 class="card-title">Trail Runner Pro Shoes</h3>
                   <span class="sku">SKU TRP-001</span>
-                  <p class="risk"><span class="risk-label">Profit at risk</span><span class="risk-value">$6,840</span></p>
+                  <p class="risk"><span class="risk-label">Profit at risk</span><span class="risk-value">$2,520</span></p>
                   <dl class="ledger">
                     <div><dt>In stock</dt><dd>12</dd></div>
                     <div><dt>Sells per day</dt><dd>6</dd></div>
@@ -585,7 +585,7 @@
                   </dl>
                   <div class="meter" aria-hidden="true"><span style="--w: 4.4%"></span><i class="tick"></i><b class="tick-label">21-day cover</b></div>
                   <dl class="ledger">
-                    <div><dt>Reorder</dt><dd>114 units</dd></div>
+                    <div><dt>Reorder</dt><dd>294 units</dd></div>
                     <div><dt>Order by</dt><dd class="v-now">Now</dd></div>
                     <div><dt>Confidence</dt><dd><span class="chip conf-high">High</span></dd></div>
                   </dl>
@@ -598,7 +598,7 @@
                 <div class="card-body">
                   <h3 class="card-title">Basecamp Fleece Jacket</h3>
                   <span class="sku">Medium &middot; SKU BFJ-M</span>
-                  <p class="risk"><span class="risk-label">Profit at risk</span><span class="risk-value">$1,944</span></p>
+                  <p class="risk"><span class="risk-label">Profit at risk</span><span class="risk-value">$851</span></p>
                   <dl class="ledger">
                     <div><dt>In stock</dt><dd>15</dd></div>
                     <div><dt>Sells per day</dt><dd>3</dd></div>
@@ -606,7 +606,7 @@
                   </dl>
                   <div class="meter" aria-hidden="true"><span style="--w: 11.1%"></span><i class="tick"></i></div>
                   <dl class="ledger">
-                    <div><dt>Reorder</dt><dd>48 units</dd></div>
+                    <div><dt>Reorder</dt><dd>138 units</dd></div>
                     <div><dt>Order by</dt><dd class="v-now">Now</dd></div>
                     <div><dt>Confidence</dt><dd><span class="chip conf-high">High</span></dd></div>
                   </dl>
@@ -627,7 +627,7 @@
                   </dl>
                   <div class="meter" aria-hidden="true"><span style="--w: 35.6%"></span><i class="tick"></i></div>
                   <dl class="ledger">
-                    <div><dt>Reorder</dt><dd>5 units</dd></div>
+                    <div><dt>Reorder</dt><dd>35 units</dd></div>
                     <div><dt>Order by</dt><dd class="v-now">Now</dd></div>
                     <div><dt>Confidence</dt><dd><span class="chip conf-medium">Medium</span></dd></div>
                   </dl>
@@ -642,9 +642,9 @@
                   <span class="sku">SKU MWS-BLK</span>
                   <p class="risk"><span class="risk-label">Profit at risk</span><span class="risk-value risk-zero">$0</span></p>
                   <dl class="ledger">
-                    <div><dt>In stock</dt><dd>180</dd></div>
+                    <div><dt>In stock</dt><dd>240</dd></div>
                     <div><dt>Sells per day</dt><dd>4</dd></div>
-                    <div><dt>Days left</dt><dd>45</dd></div>
+                    <div><dt>Days left</dt><dd>60</dd></div>
                   </dl>
                   <div class="meter meter-ok" aria-hidden="true"><span style="--w: 100.0%"></span><i class="tick"></i></div>
                   <dl class="ledger">
@@ -656,7 +656,7 @@
               </article>
             </li>
           </ol>
-          <div class="deck-axis"><span aria-hidden="true">Most profit at risk</span><span>Bars show days of stock; the tick is 21 days of cover (14-day lead time + 7 days safety). Below it, order now.</span><span aria-hidden="true">Least</span></div>
+          <div class="deck-axis"><span aria-hidden="true">Most profit at risk</span><span>Bars show days of stock; the tick is 21 days of cover (14-day lead time + 7 days safety). Below it, order now. Profit at risk is what waiting another week would cost.</span><span aria-hidden="true">Least</span></div>
         </div>
       </section>
 
@@ -678,7 +678,7 @@
             </div>
             <div class="w-row">
               <div class="w-cell"><span class="k">Sells per day</span><span class="v">4</span></div>
-              <p class="w-cap"><span>From your Shopify orders: the app reads the last 60 days and averages over the window you choose.</span></p>
+              <p class="w-cap"><span>From your Shopify orders, less refunds and cancellations. Recent days count more, and days you were sold out are skipped.</span></p>
             </div>
             <div class="w-row">
               <div class="w-cell"><span class="k">In stock</span><span class="v">36</span></div>
@@ -697,18 +697,18 @@
               <p class="w-cap"><span>Margin per product, or your store default. A CSV of unit costs works too.</span></p>
             </div>
             <div class="w-row">
-              <div class="w-cell"><span class="k">Reorder</span><span class="v">48 units</span></div>
-              <p class="w-cap"><span><b>4 &times; (14 + 7) &minus; 36.</b> Enough to cover lead time and safety, less what you hold.</span></p>
+              <div class="w-cell"><span class="k">Reorder</span><span class="v">168 units</span></div>
+              <p class="w-cap"><span><b>4 &times; (14 + 7 + 30) &minus; 36.</b> Enough for lead time, safety and the month until your next order, less what you hold. Stock in transit to you in Shopify is taken off too. You choose how often you reorder.</span></p>
             </div>
             <div class="w-row w-last">
-              <div class="w-cell"><span class="k">Profit at risk</span><span class="v">$960</span></div>
-              <p class="w-cap"><span><b>4 &times; $40 &times; 50% &times; 12 days short.</b> You need 21 days of stock to last until a new order lands and hold 9, so 12 days of sales are at risk.</span></p>
+              <div class="w-cell"><span class="k">Profit at risk</span><span class="v">$560</span></div>
+              <p class="w-cap"><span><b>4 &times; $40 &times; 50% &times; 7 days.</b> Order today and you are empty for 5 days before delivery. Order next week and it is 12. Waiting costs 7 more days of sales.</span></p>
             </div>
           </div>
 
           <p class="formula">
-            <b>Profit at risk</b> = sales per day &times; price &times; margin &times; the days
-            you'd be out of stock before a reorder arrives. Products are ranked by it,
+            <b>Profit at risk</b> = sales per day &times; price &times; margin &times; the extra days
+            you'd be out of stock if you ordered a week from now instead of today. Products are ranked by it,
             so a fast seller with a fat margin can outrank a slow one with fewer days left.
             Each forecast is labelled <b>high</b>, <b>medium</b> or <b>low</b> confidence
             from how many sales it rests on.
@@ -743,7 +743,7 @@
               <figcaption><b>Settings.</b> Default lead time and safety stock, set once. <a href="screenshots/app-3-settings.png">Full screenshot</a></figcaption>
             </figure>
             <div class="shot-note">
-              <p><b>Works before you set anything.</b> It starts from a 14-day lead time, 30% margin, 7 days of safety stock and a 30-day sales window. The demo store above has its margin set to 50%.</p>
+              <p><b>Works before you set anything.</b> It starts from a 14-day lead time, 30% margin, 7 days of safety stock, a 60-day sales window and a monthly reorder. The demo store above has its margin set to 50%.</p>
               <p>Override lead time and margin per product, or set lead time per supplier, when you know better.</p>
             </div>
           </div>
@@ -774,6 +774,7 @@
                   <li>Lead time per product, per supplier, or a store default</li>
                   <li>Margin per product, or a store default</li>
                   <li>Safety stock in days, for the whole store</li>
+                  <li>How often you like to reorder: every 2 weeks, month or 2 months</li>
                   <li>Or import supplier, lead time, margin or unit cost from a CSV</li>
                 </ul>
               </div>
