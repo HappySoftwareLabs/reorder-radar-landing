@@ -82,7 +82,7 @@ Umami snippet stays in every `<head>`; no other trackers or cookies.
 
 - Real app media, the same as the App Store listing
   (`reorder_radar/listing/media/`): `screenshots/demo.mp4` (24 s demo),
-  `screenshots/app-1-dashboard.png` ("1 product needs reordering — $6,840
+  `screenshots/app-1-dashboard.png` ("1 product needs reordering — $2,283
   profit at risk"), `app-2-import.png`, `app-3-settings.png`, with crops
   `crop-*.png`. The data in them is demo-store data.
 - No reviews, testimonials, customer logos, install counts or market
