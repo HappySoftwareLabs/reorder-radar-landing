@@ -50,7 +50,7 @@
       <h2>The three numbers</h2>
       <ol>
         <li><strong>How fast it sells.</strong> Units sold per day, averaged
-          over a recent window (30 days is a reasonable start; shorter reacts
+          over a recent window (60 days is a reasonable start; shorter reacts
           faster, longer smooths out noise).</li>
         <li><strong>Lead time.</strong> Days from placing an order to having
           stock you can sell. Use what your supplier actually delivers, not
@@ -61,7 +61,8 @@
 
       <h2>The formula</h2>
       <pre><code>reorder point = units sold per day &times; (lead time days + safety stock days)</code></pre>
-      <p>When stock on hand falls to that number, order.</p>
+      <p>When stock on hand, plus anything already on order, falls to that
+        number, order.</p>
 
       <h2>Worked example</h2>
       <div class="callout">
@@ -87,8 +88,9 @@
       </ul>
       <p>
         How much to order depends on how often you want to place orders. If
-        the shop orders this candle about once a month, order roughly a month
-        of sales each time: 2 &times; 30 = <strong>60 candles</strong>.
+        the shop orders this candle about once a month, order a month of
+        sales when stock reaches the reorder point: 2 &times; 30 = <strong>60
+        candles</strong>. If stock is already below it, add the shortfall.
       </p>
 
       <h2>Where small stores go wrong</h2>
@@ -113,14 +115,15 @@
       </p>
       <ul>
         <li>days of stock left,</li>
-        <li>how many to reorder to get back to lead time plus safety stock
-          worth of cover,</li>
+        <li>how many to reorder to cover lead time, safety stock and the time
+          until your next order, less stock already in transit to you in
+          Shopify,</li>
         <li>the date to order by, once that date is within the next 30
           days.</li>
       </ul>
       <p>
         It flags a product a week before that order-by date, and ranks the
-        list by the profit you would lose if the product ran out, so the row
+        list by the profit you would lose by waiting another week, so the row
         at the top is the one to deal with first. Lead time can be set per
         product, per supplier, or as a store default. Safety stock is one
         store-wide setting in days.
